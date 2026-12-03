@@ -1,0 +1,148 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    string supplierName;
+    string productName;
+    int supplierChoice;
+    int productChoice;
+    int quantity;
+    double price = 0, total = 0;
+
+    
+    cout << "   SUPPLIER AND PURCHASE ORDER\n";
+    
+
+    cout << "\nSELECT SUPPLIER\n";
+    cout << "1. ABC Computer Supplies\n";
+    cout << "2. XYZ Trading\n";
+    cout << "3. JKL Enterprises\n";
+
+    cout << "Enter Supplier Number: ";
+    cin >> supplierChoice;
+
+    if (supplierChoice == 1) {
+        supplierName = "ABC Computer Supplies";
+
+        cout << "\n    ABC COMPUTER SUPPLIES PRODUCTS    \n";
+        cout << "1. Wireless Mouse         - P650\n";
+        cout << "2. Mechanical Keyboard    - P1800\n";
+        cout << "3. 24-inch Monitor        - P6200\n";
+        cout << "Enter Product Number: ";
+        cin >> productChoice;
+
+        if (productChoice == 1) {
+            productName = "Wireless Mouse";
+            price = 650;
+        }
+        else if (productChoice == 2) {
+            productName = "Mechanical Keyboard";
+            price = 1800;
+        }
+        else if (productChoice == 3) {
+            productName = "24-inch Monitor";
+            price = 6200;
+        }
+        else {
+            cout << "\nInvalid Product Selection!\n";
+            return 0;
+        }
+    }
+    else if (supplierChoice == 2) {
+        supplierName = "XYZ Trading";
+
+        cout << "\n    XYZ TRADING PRODUCTS    \n";
+        cout << "1. Bond Paper (Ream)      - P250\n";
+        cout << "2. Ink Cartridge          - P1200\n";
+        cout << "3. Ergonomic Office Chair - P4500\n";
+        cout << "Enter Product Number: ";
+        cin >> productChoice;
+
+        if (productChoice == 1) {
+            productName = "Bond Paper (Ream)";
+            price = 250;
+        }
+        else if (productChoice == 2) {
+            productName = "Ink Cartridge";
+            price = 1200;
+        }
+        else if (productChoice == 3) {
+            productName = "Ergonomic Office Chair";
+            price = 4500;
+        }
+        else {
+            cout << "\nInvalid Product Selection!\n";
+            return 0;
+        }
+    }
+    else if (supplierChoice == 3) {
+        supplierName = "JKL Enterprises";
+
+        cout << "\n    JKL ENTERPRISES PRODUCTS    \n";
+        cout << "1. USB Flash Drive 64GB   - P450\n";
+        cout << "2. External HDD 1TB       - P3200\n";
+        cout << "3. All-in-One Printer     - P8500\n";
+        cout << "Enter Product Number: ";
+        cin >> productChoice;
+
+        if (productChoice == 1) {
+            productName = "USB Flash Drive 64GB";
+            price = 450;
+        }
+        else if (productChoice == 2) {
+            productName = "External HDD 1TB";
+            price = 3200;
+        }
+        else if (productChoice == 3) {
+            productName = "All-in-One Printer";
+            price = 8500;
+        }
+        else {
+            cout << "\nInvalid Product Selection!\n";
+            return 0;
+        }
+    }
+    else {
+        cout << "\nInvalid Supplier Selection!\n";
+        return 0;
+    }
+
+    
+    cout << "\nEnter Quantity: ";
+    cin >> quantity;
+
+    
+    if (quantity <= 0) {
+        cout << "\nInvalid quantity!\n";
+        return 0;
+    }
+    else {
+        total = quantity * price;    }
+
+    
+    
+    cout << "       PURCHASE ORDER DETAILS\n";
+
+
+    cout << "Supplier: " << supplierName << endl;
+    cout << "Product: " << productName << endl;
+    cout << "Quantity: " << quantity << endl;
+    cout << "Price: P" << price << endl;
+    cout << "Total: P" << total << endl;
+
+    
+
+    if (total <= 50000) {
+        cout << "Purchase Order: APPROVED\n";
+    }
+    else if (total <= 100000) {
+        cout << "Purchase Order: PENDING APPROVE\n" ;
+    }
+    else {
+        cout << "Purchase Order: REJECTED\n";
+    }
+
+
+    return 0;
+}
